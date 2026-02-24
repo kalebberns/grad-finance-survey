@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Financial Reality of Grad School — 3 Min Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --dark: #1A1A2E;
+    --accent: #2D6A4F;
+    --accent-light: #52B788;
+    --warm: #E9C46A;
+    --muted: #6B7280;
+    --card-bg: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(82, 183, 136, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(233, 196, 106, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 20%, rgba(45, 106, 79, 0.05) 0%, transparent 40%);
+    animation: bgShift 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgShift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(2%, 2%) rotate(1deg); }
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    padding: 48px 0 0;
+    text-align: center;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    animation: fadeDown 0.6s ease 0.2s both;
+  }
+
+  /* Stats row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0 0 48px;
+    animation: fadeDown 0.6s ease 0.3s both;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* Concept section */
+  .concept {
+    background: var(--dark);
+    color: white;
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeDown 0.6s ease 0.4s both;
+  }
+
+  .concept::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(82,183,136,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .concept-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .concept h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .concept p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .feature {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .feature-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* Survey CTA */
+  .cta-section {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.6s ease 0.5s both;
+  }
+
+  .time-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .time-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent-light);
+    border-radius: 50%;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 18px 48px;
+    border-radius: 100px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 20px rgba(45, 106, 79, 0.3);
+    letter-spacing: 0.02em;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(45, 106, 79, 0.4);
+    background: #245A42;
+  }
+
+  .privacy-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+
+  /* Who section */
+  .who-section {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 48px;
+    border: 1px solid rgba(0,0,0,0.06);
+    animation: fadeDown 0.6s ease 0.6s both;
+  }
+
+  .who-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .who-section p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .who-section p strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px 0 48px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    animation: fadeDown 0.6s ease 0.7s both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    .stats { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .concept { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">3-Minute Survey · Student Research</div>
+    <h1>How does grad school<br><em>affect your finances?</em></h1>
+    <p class="subtitle">I'm a finance student researching the financial challenges facing pre-med, law, and grad-track students. Your honest answers will directly shape my research. Takes 3 minutes.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number">$200k</div>
+      <div class="stat-label">Average med school debt at graduation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">8yrs</div>
+      <div class="stat-label">Of compounding lost during training</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$0</div>
+      <div class="stat-label">What most grad students have invested</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-label">Why This Research Matters</div>
+    <h2>The financial side of grad school is largely ignored</h2>
+    <p>Most grad-track students spend years focused entirely on academics — and rightfully so. But the financial decisions made (or not made) during this period have an outsized impact on long-term wealth. I'm researching exactly where the gaps are, what the real pain points feel like, and what students actually need. No agenda, just honest research.</p>
+    <div class="features">
+      <div class="feature"><span class="feature-dot"></span>What do students actually understand about money?</div>
+      <div class="feature"><span class="feature-dot"></span>Where does financial stress come from?</div>
+      <div class="feature"><span class="feature-dot"></span>What tools exist and do they actually help?</div>
+      <div class="feature"><span class="feature-dot"></span>What would genuinely make a difference?</div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="time-note"><span class="time-dot"></span> 3 minutes &nbsp;·&nbsp; 10 questions &nbsp;·&nbsp; Anonymous</div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAKSN25YiIB1NjerrZp7JQKOWiHMioNEOhMf0KY-NrBVvbuA/viewform?usp=header" class="cta-btn" target="_blank">Take the Survey →</a>
+    <div class="privacy-note">No personal information collected. Responses are completely anonymous.</div>
+  </div>
+
+  <div class="who-section">
+    <h3>Who's behind this?</h3>
+    <p>I'm a <strong>finance student at Emory University</strong> conducting independent research into the financial challenges facing graduate-track students. I have personal connections to people going through this journey and want to understand the problem deeply and honestly — from the people living it. <strong>Your answers genuinely matter.</strong></p>
+  </div>
+
+  <footer>Built by a finance student who thinks you deserve better financial tools. · 2025</footer>
+</div>
+</body>
+</html>
